@@ -1,0 +1,49 @@
+pipeline {
+    agent any
+
+    environment {
+        name = 'Budhendra'
+    }
+
+    parameters {
+        string(name: 'person', defaultValue: 'none', description: 'Who are you')
+        booleanParam(name: 'isMale', defaultValue: true, description: ' ')
+        choice(name: 'city', choices: ['Delhi', 'patna', 'Mumbai'], description: ' ')
+    }
+
+    stages {
+        stage('Env var') {
+            steps {
+                sh "echo ${env.name}"
+                sh "echo ${env.BUILD_ID}"
+            }
+        }
+
+        stage('Parameter display') {
+            steps {
+                sh "echo ${params.person}"
+            }
+        }
+
+        stage('continue ?') {
+            input {
+                message "should we continue"
+                ok "go ahead"
+            }
+            steps {
+                echo 'mving on prod'
+            }
+        }
+
+        stage('prod deplyment') {
+            steps {
+                echo "deploument completed on prod"
+            }
+        }
+    }
+    post { 
+        always { 
+            echo 'I will always say Hello again!'
+        }
+    }
+}
